@@ -19,22 +19,21 @@ Built for NYU CS-GY 9223 Software Supply Chain Security.
 Requirements: Python 3.12+ and [Poetry](https://python-poetry.org/).
 
 ```bash
-git clone https://github.com/BekTim/python-rekor-monitor.git
-cd python-rekor-monitor
-poetry install
+## Installation
+pip install trb9598-rekor-monitor
 ```
 
 ## Usage
 
 ```bash
 # Latest checkpoint (add -d to also save it to checkpoint.json)
-poetry run python main.py -c
+poetry run python rekor-monitor -c
 
 # Inclusion: verify artifact.md against Rekor entry 3078541822
-poetry run python main.py --inclusion 3078541822 --artifact artifact.md
+poetry run python rekor-monitor --inclusion 3078541822 --artifact artifact.md
 
 # Consistency: compare an older checkpoint with the latest one
-poetry run python main.py --consistency \
+poetry run python rekor-monitor --consistency \
     --tree-id <treeID> --tree-size <treeSize> --root-hash <rootHash>
 ```
 
@@ -54,7 +53,7 @@ Checks used in this project:
 |---|---|
 | Formatter | `poetry run ruff format .` |
 | Linter | `poetry run ruff check` |
-| Type checker | `poetry run mypy main.py merkle_proof.py util.py` |
+| Type checker | `poetry run mypy rekor-monitor merkle_proof.py util.py` |
 | Security (SAST) | `poetry run bandit -c pyproject.toml -r .` |
 | Tests + coverage | `poetry run pytest` |
 

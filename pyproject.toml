@@ -6,8 +6,13 @@ authors = ["Tamerlan Bektrumov <tamermovi@gmail.com>"]
 license = "MIT"
 readme = "README.md"
 repository = "https://github.com/BekTim/python-rekor-monitor"
-classifiers = ["Development Status"]
-keywords = ["poetry", "trb", "rekor"]
+keywords = ["sigstore", "rekor", "transparency-log", "merkle-tree", "supply-chain-security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+]
 
 [tool.poetry.dependencies]
 python = "^3.12"
