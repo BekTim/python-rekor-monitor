@@ -5,14 +5,6 @@ import hashlib
 
 import pytest
 
-from merkle_proof import (
-    DefaultHasher,
-    RootMismatchError,
-    compute_leaf_hash,
-    root_from_inclusion_proof,
-    verify_consistency,
-    verify_inclusion,
-)
 from tests.helpers import (
     consistency_proof,
     hexlist,
@@ -20,6 +12,14 @@ from tests.helpers import (
     leaves,
     real_rekor_entry,
     tree_root,
+)
+from trb9598_rekor_monitor.merkle_proof import (
+    DefaultHasher,
+    RootMismatchError,
+    compute_leaf_hash,
+    root_from_inclusion_proof,
+    verify_consistency,
+    verify_inclusion,
 )
 
 SIZES = [1, 2, 3, 4, 5, 7, 8, 13]

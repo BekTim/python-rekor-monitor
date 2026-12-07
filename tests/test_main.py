@@ -7,8 +7,6 @@ from typing import Any
 
 import pytest
 
-import main
-from merkle_proof import RootMismatchError
 from tests.helpers import (
     ARTIFACT,
     consistency_proof,
@@ -17,6 +15,8 @@ from tests.helpers import (
     real_rekor_entry,
     tree_root,
 )
+from trb9598_rekor_monitor import main
+from trb9598_rekor_monitor.merkle_proof import RootMismatchError
 
 LOG_INDEX = 3078541822  # the Rekor entry for artifact.md
 TREE_ID = "1193050959916656506"

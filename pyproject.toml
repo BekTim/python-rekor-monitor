@@ -1,11 +1,13 @@
 [tool.poetry]
-name = "python-rekor-monitor"
+name = "trb9598-rekor-monitor"
 version = "0.1.0"
-description = ""
+description = "inclusion and consistency proofs in Rekor"
 authors = ["Tamerlan Bektrumov <tamermovi@gmail.com>"]
 license = "MIT"
 readme = "README.md"
-package-mode = false
+repository = "https://github.com/BekTim/python-rekor-monitor"
+classifiers = ["Development Status"]
+keywords = ["poetry", "trb", "rekor"]
 
 [tool.poetry.dependencies]
 python = "^3.12"
@@ -48,3 +50,6 @@ addopts = "--cov=. --cov-report=term-missing"
 
 [tool.coverage.run]
 omit = ["tests/*", "scripts/*"]
+
+[tool.poetry.scripts]
+rekor-monitor = "trb9598_rekor_monitor.main:main"

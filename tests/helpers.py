@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from merkle_proof import DefaultHasher
+from trb9598_rekor_monitor.merkle_proof import DefaultHasher
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ARTIFACT = REPO_ROOT / "artifact.md"
