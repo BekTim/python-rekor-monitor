@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "trb9598-rekor-monitor"
-version = "0.1.0"
+version = "0.1.1"
 description = "inclusion and consistency proofs in Rekor"
 authors = ["Tamerlan Bektrumov <tamermovi@gmail.com>"]
 license = "MIT"
