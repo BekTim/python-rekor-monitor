@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/BekTim/python-rekor-monitor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BekTim/python-rekor-monitor/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/BekTim/python-rekor-monitor/badge)](https://scorecard.dev/viewer/?uri=github.com/BekTim/python-rekor-monitor)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/ID/badge)](https://www.bestpractices.dev/projects/ID)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18121/badge)](https://www.bestpractices.dev/projects/18121)
 
 A command-line tool that checks the integrity of the public
 [Sigstore Rekor](https://docs.sigstore.dev/logging/overview/) transparency log.
