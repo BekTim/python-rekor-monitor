@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]   # the submission needs a run on push to main
+
+permissions:
+  contents: read       # least privilege: read-only token
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0              # full history: trufflehog scans the pushed commits
+          persist-credentials: false  # do not leave the token in .git/config
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: python -m pip install poetry==1.8.2   # pinned, same as local
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Formatting (ruff format)
+        run: poetry run ruff format --check .
+
+      - name: Lint (ruff check)
+        run: poetry run ruff check .
+
+      - name: Type check (mypy)
+        run: poetry run mypy .
+
+      - name: SAST (bandit)
+        run: poetry run bandit -c pyproject.toml -r .
+
+      - name: Secret scanning (trufflehog)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --results=verified,unknown
+
+      - name: Tests and coverage (pytest)
+        run: poetry run pytest --cov-report=xml --cov-fail-under=90
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage.xml
